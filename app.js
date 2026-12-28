@@ -1,6 +1,6 @@
 (function(){
   // Verhoog dit nummer bij elke wijziging, samen met VERSION in sw.js.
-  const APP_VERSION = '1.6.0';
+  const APP_VERSION = '1.6.1';
   document.getElementById('appVersion').textContent = APP_VERSION;
   const textInput = document.getElementById('textInput');
   const readingView = document.getElementById('readingView');
@@ -879,7 +879,7 @@
         setOcrStatus(label, typeof m.progress === 'number' ? m.progress : 0);
       };
       const worker = await getOcrWorker(langPref === 'en' ? 'eng' : langPref === 'nl' ? 'nld' : 'nld+eng');
-      const result = await worker.recognize(processed);
+      const result = await worker.recognize(processed, {}, { text: true, blocks: true });
       const text = ocrToText(result.data);
       if (!text) {
         setOcrStatus('Geen tekst gevonden. Maak het kader om de tekst heen wat groter, of probeer een scherpere foto.', null, true);

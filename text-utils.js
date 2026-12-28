@@ -115,8 +115,10 @@
 
   // Zet het resultaat van Tesseract om in voorleesbare tekst: één regel per alinea.
   function ocrToText(data){
-    const paragraphs = (data && data.paragraphs && data.paragraphs.length)
-      ? data.paragraphs
+    // Sinds tesseract.js 6 zitten de alinea's alleen nog in data.blocks.
+    const fromBlocks = ((data && data.blocks) || []).flatMap(b => b.paragraphs || []);
+    const paragraphs = fromBlocks.length ? fromBlocks
+      : (data && data.paragraphs && data.paragraphs.length) ? data.paragraphs
       : [{ lines: (data && data.lines) || [] }];
     return paragraphs
       .map(p => joinOcrLines((p.lines || []).map(cleanOcrLine)))

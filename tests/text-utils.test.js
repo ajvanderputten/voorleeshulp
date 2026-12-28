@@ -110,6 +110,14 @@ test('ocrToText maakt één regel per alinea en laat ruis weg', () => {
   assert.deepEqual(splitSentences(ocrToText(data)), ['Er was eens een klein konijntje.', 'Hij at graag verse klaver.']);
 });
 
+test('ocrToText leest alinea\'s uit blocks (tesseract.js 6 en nieuwer)', () => {
+  const data = { blocks: [
+    { paragraphs: [{ lines: [line('Een'), line('zin.')] }] },
+    { paragraphs: [{ lines: [line('Nog een.')] }] },
+  ] };
+  assert.equal(ocrToText(data), 'Een zin.\nNog een.');
+});
+
 test('ocrToText werkt ook zonder alinea-informatie', () => {
   assert.equal(ocrToText({ lines: [line('Een'), line('zin.')] }), 'Een zin.');
   assert.equal(ocrToText({}), '');
